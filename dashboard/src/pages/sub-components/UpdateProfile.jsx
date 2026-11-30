@@ -12,7 +12,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { Textarea } from "@/components/ui/textarea";
 import SpecialLoadingButton from "./SpecialLoadingButton";
-import { Link } from "react-router-dom";
+
 
 const UpdateProfile = () => {
   const { user, loading, error, isUpdated, message } = useSelector(
@@ -180,7 +180,7 @@ const UpdateProfile = () => {
                       Change Resume
                     </label>
 
-                    <input
+                    <Input
                       id="resume-upload"
                       type="file"
                       accept="application/pdf"
