@@ -29,7 +29,12 @@ export const register = catchAsyncErrors(async (req, res, next) => {
     const { resume } = req.files;
     const cloudinaryResponseForResume = await cloudinary.uploader.upload(
         resume.tempFilePath,
-        { folder: "MY_RESUME" }
+        {
+            folder: "MY_RESUME",
+            resource_type: "image",
+            public_id: "resume",
+            overwrite: true,
+        }
     );
     if (!cloudinaryResponseForResume || cloudinaryResponseForResume.error) {
         console.error(
@@ -151,7 +156,9 @@ export const updateProfile = catchAsyncErrors(async (req, res, next) => {
             resume.tempFilePath,
             {
                 folder: "MY_RESUME",
-                resource_type: "raw",
+                resource_type: "image",
+                public_id: "resume",
+                overwrite: true,
             }
         );
 
