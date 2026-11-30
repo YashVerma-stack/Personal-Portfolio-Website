@@ -21,7 +21,7 @@ import Messages from "./sub-components/Messages";
 import Account from "./sub-components/Account";
 
 const HomePage = () => {
-  const [active, setActive] = useState("");
+  const [active, setActive] = useState("Dashboard");
 
   const { isAuthenticated, error, user } = useSelector((state) => state.user);
   const dispatch = useDispatch();
