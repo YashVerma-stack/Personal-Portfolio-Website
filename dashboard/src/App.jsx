@@ -12,6 +12,7 @@ import { ToastContainer } from 'react-toastify';
 import ForgotPassword from './pages/ForgotPassword'
 import { useDispatch } from 'react-redux'
 import { getUser } from './store/slices/userSlice'
+import { getAllMessages } from './store/slices/messagesSlice'
 
 const App = () => {
 
@@ -19,6 +20,7 @@ const App = () => {
 
   useEffect(() => {
     dispatch(getUser());
+    dispatch(getAllMessages());
   }, [])
   
   return (
