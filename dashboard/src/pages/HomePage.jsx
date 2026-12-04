@@ -48,19 +48,19 @@ const HomePage = () => {
       <div className="flex min-h-screen w-full flex-col bg-muted/40">
         <aside className="fixed inset-y-0 left-0 hidden w-14 flex-col border-r bg-background sm:flex z-50">
           <nav className="flex flex-col items-center gap-4 px-2 sm:py-5">
-            <Link className="group flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:h-8 md:w-8 md:text-base">
+            <button className="group flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:h-8 md:w-8 md:text-base">
               <Package className="h-6 w-6 transition-all group-hover:scale-110" />
-              <span className="sr-only">Dashboard</span>
-            </Link>
+              <span className="sr-only">Acme Inc</span>
+            </button>
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Link
+                  <button
                     className={`flex h-9 w-9 items-center justify-center rounded-lg ${active === "Dashboard" ? "text-accent-foreground bg-accent" : "text-muted-foreground"} transition-colors hover:text-foreground md:h-8 md:w-8 `} onClick={() => setActive("Dashboard")}
                   >
                     <Home className="w-5 h-5" />
                     <span className="sr-only">Dashboard</span>
-                  </Link>
+                  </button>
                 </TooltipTrigger>
                 <TooltipContent side="right">Dashboard</TooltipContent>
               </Tooltip>
@@ -69,12 +69,12 @@ const HomePage = () => {
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Link
+                  <button
                     className={`flex h-9 w-9 items-center justify-center rounded-lg ${active === "Add Project" ? "text-accent-foreground bg-accent" : "text-muted-foreground"} transition-colors hover:text-foreground md:h-8 md:w-8 `} onClick={() => setActive("Add Project")}
                   >
                     <FolderGit className="w-5 h-5" />
                     <span className="sr-only">Add Project</span>
-                  </Link>
+                  </button>
                 </TooltipTrigger>
                 <TooltipContent side="right">Add Project</TooltipContent>
               </Tooltip>
@@ -83,12 +83,12 @@ const HomePage = () => {
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Link
+                  <button
                     className={`flex h-9 w-9 items-center justify-center rounded-lg ${active === "Add Skills" ? "text-accent-foreground bg-accent" : "text-muted-foreground"} transition-colors hover:text-foreground md:h-8 md:w-8 `} onClick={() => setActive("Add Skills")}
                   >
                     <PencilRuler className="w-5 h-5" />
                     <span className="sr-only">Add Skills</span>
-                  </Link>
+                  </button>
                 </TooltipTrigger>
                 <TooltipContent side="right">Add Skills</TooltipContent>
               </Tooltip>
@@ -97,7 +97,7 @@ const HomePage = () => {
             <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
-                <Link
+                <button
                   className={`flex h-9 w-9 items-center justify-center rounded-lg ${
                     active === "Add Application"
                       ? "text-accent-foreground bg-accent"
@@ -107,7 +107,7 @@ const HomePage = () => {
                 >
                   <LayoutGrid className="h-5 w-5" />
                   <span className="sr-only">Add Application</span>
-                </Link>
+                </button>
               </TooltipTrigger>
               <TooltipContent side="right">Add Application</TooltipContent>
             </Tooltip>
@@ -116,7 +116,7 @@ const HomePage = () => {
            <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
-                <Link
+                <button
                   className={`flex h-9 w-9 items-center justify-center rounded-lg ${
                     active === "Add Timeline"
                       ? "text-accent-foreground bg-accent"
@@ -126,7 +126,7 @@ const HomePage = () => {
                 >
                   <History className="h-5 w-5" />
                   <span className="sr-only">Add Timeline</span>
-                </Link>
+                </button>
               </TooltipTrigger>
               <TooltipContent side="right">Add Timeline</TooltipContent>
             </Tooltip>
@@ -135,7 +135,7 @@ const HomePage = () => {
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
-                <Link
+                <button
                   className={`flex h-9 w-9 items-center justify-center rounded-lg ${
                     active === "Messages"
                       ? "text-accent-foreground bg-accent"
@@ -145,7 +145,7 @@ const HomePage = () => {
                 >
                   <MessageSquareMore className="h-5 w-5" />
                   <span className="sr-only">Messages</span>
-                </Link>
+                </button>
               </TooltipTrigger>
               <TooltipContent side="right">Messages</TooltipContent>
             </Tooltip>
@@ -154,7 +154,7 @@ const HomePage = () => {
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
-                <Link
+                <button
                   className={`flex h-9 w-9 items-center justify-center rounded-lg ${
                     active === "Account"
                       ? "text-accent-foreground bg-accent"
@@ -164,7 +164,7 @@ const HomePage = () => {
                 >
                   <User className="h-5 w-5" />
                   <span className="sr-only">Account</span>
-                </Link>
+                </button>
               </TooltipTrigger>
               <TooltipContent side="right">Account</TooltipContent>
             </Tooltip>
@@ -175,13 +175,13 @@ const HomePage = () => {
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
-                <Link
+                <button
                   className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-8 md:w-8"
                   onClick={handleLogout}
                 >
                   <LogOut className="h-5 w-5" />
                   <span className="sr-only">Logout</span>
-                </Link>
+                </button>
               </TooltipTrigger>
               <TooltipContent side="right">Logout</TooltipContent>
             </Tooltip>
@@ -200,14 +200,14 @@ const HomePage = () => {
 
             <SheetContent className='sm:max-w-xs' side="left" >
               <nav className="grid gap-6 text-lg font-medium" >
-               <Link
+               <button
                 className={`group flex h-10 w-10 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:text-base`}
               >
                 <Package2 className="h-5 w-5 transition-all group-hover:scale-110" />
                 <span className="sr-only">Acme Inc</span>
-              </Link>
+              </button>
 
-                <Link
+                <button
                 href="#"
                 className={`flex items-center gap-4 px-2.5 ${
                   active === "Dashboard"
@@ -218,9 +218,9 @@ const HomePage = () => {
               >
                 <Home className="h-5 w-5" />
                 Dashboard
-              </Link>
+              </button>
 
-              <Link
+              <button
                 className={`flex items-center gap-4 px-2.5 ${
                   active === "Add Project"
                     ? "text-foreground"
@@ -230,9 +230,9 @@ const HomePage = () => {
               >
                 <FolderGit className="h-5 w-5" />
                 Add Project
-              </Link>
+              </button>
 
-              <Link
+              <button
                 className={`flex items-center gap-4 px-2.5 ${
                   active === "Add Skills"
                     ? "text-foreground"
@@ -242,9 +242,9 @@ const HomePage = () => {
               >
                 <PencilRuler className="h-5 w-5" />
                 Add Skills
-              </Link>
+              </button>
 
-              <Link
+              <button
                 className={`flex items-center gap-4 px-2.5 ${
                   active === "Add Application"
                     ? "text-foreground"
@@ -254,9 +254,9 @@ const HomePage = () => {
               >
                 <LayoutGrid className="h-5 w-5" />
                 Add Application
-              </Link>
+              </button>
 
-              <Link
+              <button
                 className={`flex items-center gap-4 px-2.5 ${
                   active === "Profile"
                     ? "text-foreground"
@@ -266,9 +266,9 @@ const HomePage = () => {
               >
                 <User className="h-5 w-5" />
                 Account
-              </Link>
+              </button>
 
-              <Link
+              <button
                 className={`flex items-center gap-4 px-2.5 ${
                   active === "Timeline"
                     ? "text-foreground"
@@ -278,9 +278,9 @@ const HomePage = () => {
               >
                 <History className="h-5 w-5" />
                 Timeline
-              </Link>
+              </button>
 
-              <Link
+              <button
                 className={`flex items-center gap-4 px-2.5 ${
                   active === "Messages"
                     ? "text-foreground"
@@ -290,9 +290,9 @@ const HomePage = () => {
               >
                 <MessageSquareMore className="h-5 w-5" />
                 Messages
-              </Link>
+              </button>
 
-              <Link
+              <button
                 className={
                   "flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
                 }
@@ -300,7 +300,7 @@ const HomePage = () => {
               >
                 <LogOut className="h-5 w-5" />
                 Logout
-              </Link>
+              </button>
               </nav>
             </SheetContent>
           </Sheet>
