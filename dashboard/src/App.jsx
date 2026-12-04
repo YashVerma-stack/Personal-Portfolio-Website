@@ -13,6 +13,7 @@ import ForgotPassword from './pages/ForgotPassword'
 import { useDispatch } from 'react-redux'
 import { getUser } from './store/slices/userSlice'
 import { getAllMessages } from './store/slices/messagesSlice'
+import { getAlltimeline } from './store/slices/timelineSlice'
 
 const App = () => {
 
@@ -21,6 +22,7 @@ const App = () => {
   useEffect(() => {
     dispatch(getUser());
     dispatch(getAllMessages());
+    dispatch(getAlltimeline());
   }, [])
   
   return (
