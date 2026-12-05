@@ -5,6 +5,7 @@ import messageReducer from "./slices/messagesSlice";
 import timelineReducer from './slices/timelineSlice';
 import skillReducer from './slices/skillSlice';
 import softwareApplicationReducer from './slices/softwareApplicationSlice';
+import projectReducer from "./slices/projectSlice";
 
 export const store = configureStore({
     reducer: {
@@ -13,6 +14,7 @@ export const store = configureStore({
         messages: messageReducer,
         timeline: timelineReducer,
         skill: skillReducer,
-        application: softwareApplicationReducer
+        application: softwareApplicationReducer,
+        project: projectReducer,
     },
 })
