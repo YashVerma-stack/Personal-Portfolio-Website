@@ -16,6 +16,7 @@ import { getAllMessages } from './store/slices/messagesSlice'
 import { getAlltimeline } from './store/slices/timelineSlice'
 import { getAllSkills } from './store/slices/skillSlice'
 import { getAllSoftwareApplications } from './store/slices/softwareApplicationSlice'
+import { getAllProjects } from './store/slices/projectSlice'
 
 const App = () => {
 
@@ -27,6 +28,7 @@ const App = () => {
     dispatch(getAlltimeline());
     dispatch(getAllSkills());
     dispatch(getAllSoftwareApplications());
+    dispatch(getAllProjects());
   }, [])
   
   return (
