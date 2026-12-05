@@ -14,6 +14,7 @@ import { useDispatch } from 'react-redux'
 import { getUser } from './store/slices/userSlice'
 import { getAllMessages } from './store/slices/messagesSlice'
 import { getAlltimeline } from './store/slices/timelineSlice'
+import { getAllSkills } from './store/slices/skillSlice'
 
 const App = () => {
 
@@ -23,6 +24,7 @@ const App = () => {
     dispatch(getUser());
     dispatch(getAllMessages());
     dispatch(getAlltimeline());
+    dispatch(getAllSkills());
   }, [])
   
   return (
