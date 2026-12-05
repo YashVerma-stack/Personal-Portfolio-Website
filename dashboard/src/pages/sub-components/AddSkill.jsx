@@ -27,6 +27,7 @@ const AddSkill = () => {
   const { loading, message, error } = useSelector((state) => state.skill);
   const dispatch = useDispatch();
   const handleAddNewSkill = (e) => {
+    e.preventDefault();
     const formData = new FormData();
     formData.append("title", title);
     formData.append("proficiency", proficiency);
@@ -151,7 +152,7 @@ const AddSkill = () => {
             {!loading ? (
               <Button
                 type="submit"
-                onClick={() => handleAddNewSkill()}
+                
                 className="w-full"
               >
                 Add Skill
