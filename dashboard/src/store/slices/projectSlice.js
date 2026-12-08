@@ -151,7 +151,7 @@ export const deleteProject = (id) => async (dispatch) => {
 export const updateProject = (id, newData) => async (dispatch) => {
   dispatch(projectSlice.actions.updateProjectRequest());
   try {
-    const response = await axios.put(
+    const {data} = await axios.put(
       `http://localhost:4000/api/v1/project/update/${id}`,
       newData,
       {
@@ -159,7 +159,7 @@ export const updateProject = (id, newData) => async (dispatch) => {
         headers: { "Content-Type": "multipart/form-data" },
       }
     );
-    dispatch(projectSlice.actions.updateProjectSuccess(response.data.message));
+    dispatch(projectSlice.actions.updateProjectSuccess(data.message));
     dispatch(projectSlice.actions.clearAllErrors());
   } catch (error) {
     console.log(error);
