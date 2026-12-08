@@ -2,23 +2,29 @@ import { catchAsyncErrors } from "../middlewares/catchAsyncErrors.js";
 import ErrorHandler from "../middlewares/error.js";
 import {Timeline} from '../models/timelineSchema.js';
 
-export const postTimeline = catchAsyncErrors(async(req, res, next) => {
-    const {title, description, from, to} = req.body || {};
-    if (!title || !description || !from || !to) {
-        return next(
-            new ErrorHandler("Please provide all required fields.", 400)
-        );
-    }
-    const newTimeline = await Timeline.create({
-        title, 
-        description,
-        timeline: {from, to},
-    });
-    res.status(201).json({
-        success: true,
-        message: "Timeline Added",
-        newTimeline,
-    })
+export const postTimeline = catchAsyncErrors(async (req, res, next) => {
+  const { title, description, from, to } = req.body || {};
+
+  if (!title || !description || !from) {
+    return next(
+      new ErrorHandler("Please provide all required fields.", 400)
+    );
+  }
+
+  const newTimeline = await Timeline.create({
+    title,
+    description,
+    timeline: {
+      from,
+      to: to || "",
+    },
+  });
+
+  res.status(201).json({
+    success: true,
+    message: "Timeline Added",
+    newTimeline,
+  });
 });
 
 export const deleteTimeline = catchAsyncErrors(async(req, res, next) => {
