@@ -5,7 +5,12 @@ import React, { useEffect, useState } from "react";
 import SpecialLoadingButton from "./SpecialLoadingButton";
 import { Button } from "@/components/ui/button";
 import { useDispatch, useSelector } from "react-redux";
-import { addNewTimeline, clearAllTimelineErrors, getAlltimeline, resetTimelineSlice } from "@/store/slices/timelineSlice";
+import {
+  addNewTimeline,
+  clearAllTimelineErrors,
+  getAlltimeline,
+  resetTimelineSlice,
+} from "@/store/slices/timelineSlice";
 import { toast } from "react-toastify";
 
 const AddTimeline = () => {
@@ -14,39 +19,43 @@ const AddTimeline = () => {
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
 
-  const { loading, error, message } = useSelector(
-    (state) => state.timeline
-  );
+  const { loading, error, message } = useSelector((state) => state.timeline);
 
   const dispatch = useDispatch();
 
   const handleAddNewTimeline = (e) => {
     e.preventDefault();
-    const formData = new FormData();
-    formData.append("title", title);
-    formData.append("description", description);
-    formData.append("from", from);
-    formData.append("to", to);
-    dispatch(addNewTimeline(formData));
-  }
+
+    const timelineData = {
+      title,
+      description,
+      from,
+      to: to || "",
+    };
+
+    dispatch(addNewTimeline(timelineData));
+  };
 
   useEffect(() => {
-  if (error) {
-    toast.error(error);
-    dispatch(clearAllTimelineErrors());
-  }
+    if (error) {
+      toast.error(error);
+      dispatch(clearAllTimelineErrors());
+    }
 
-  if (message) {
-    toast.success(message);
-    dispatch(resetTimelineSlice());
-    dispatch(getAlltimeline());
-  }
-}, [dispatch, error, message]);
-  
+    if (message) {
+      toast.success(message);
+      dispatch(resetTimelineSlice());
+      dispatch(getAlltimeline());
+    }
+  }, [dispatch, error, message]);
+
   return (
     <>
       <div className="flex justify-center items-center min-h-screen sm:gap-4 sm:py-4 sm:pl-14">
-        <form className="w-full px-5 md:w-162.5 " onSubmit={handleAddNewTimeline} >
+        <form
+          className="w-full px-5 md:w-162.5 "
+          onSubmit={handleAddNewTimeline}
+        >
           <div className="space-y-12">
             <div className="border-b border-gray-10 pb-12">
               <h2 className="font-semibold leading-7 text-gray-900 text-3xl text-center">
@@ -113,7 +122,7 @@ const AddTimeline = () => {
                       <Input
                         className="block flex-1 border-0 bg-transparent py-1.5 pl-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6"
                         type="number"
-                        placeholder="Ending Period"
+                        placeholder="Ending Period (Optional)"
                         value={to}
                         onChange={(e) => setTo(e.target.value)}
                       />
@@ -122,9 +131,13 @@ const AddTimeline = () => {
                 </div>
               </div>
             </div>
-            {
-              loading ? <SpecialLoadingButton content={"Adding"} /> : <Button type="submit" className='w-full'  >Add Timeline</Button>
-            }
+            {loading ? (
+              <SpecialLoadingButton content={"Adding"} />
+            ) : (
+              <Button type="submit" className="w-full">
+                Add Timeline
+              </Button>
+            )}
           </div>
         </form>
       </div>
