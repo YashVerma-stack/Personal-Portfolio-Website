@@ -8,7 +8,6 @@ const projectSlice = createSlice({
     projects: [],
     error: null,
     message: null,
-    singleProject: {},
   },
   reducers: {
     getAllProjectsRequest(state, action) {
