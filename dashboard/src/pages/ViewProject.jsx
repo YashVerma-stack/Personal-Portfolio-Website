@@ -24,7 +24,6 @@ const ViewProject = () => {
           withCredentials: true,
         })
         .then((res) => {
-          console.log(res);
           setTitle(res.data.project.title);
           setDescription(res.data.project.description);
           setStack(res.data.project.stack);
@@ -67,13 +66,9 @@ const ViewProject = () => {
                 <div className="w-full sm:col-span-4">
                   <h1 className="text-2xl font-bold mb-4">{title}</h1>
                   <img
-                    src={
-                      projectBanner
-                        ? projectBanner
-                        : "/avatarHolder.jpg"
-                    }
+                    src={projectBanner ? projectBanner : "/avatarHolder.jpg"}
                     alt={title}
-                    className="w-full h-auto"
+                    className="w-full max-w-2xl h-56 sm:h-64 object-cover rounded-2xl shadow-lg border border-gray-200"
                   />
                 </div>
                 <div className="w-full sm:col-span-4">
