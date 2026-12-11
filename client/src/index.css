@@ -120,11 +120,21 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
-  body {
-    @apply bg-background text-foreground;
-    }
+  }
+
   html {
     @apply font-sans;
-    }
+    background-color: hsl(222.2 84% 4.9%);
+  }
+
+  body {
+    @apply text-foreground;
+    background-color: hsl(222.2 84% 4.9%);
+    min-height: 100vh;
+  }
+
+  #root {
+    min-height: 100vh;
+    background-color: hsl(222.2 84% 4.9%);
+  }
 }
