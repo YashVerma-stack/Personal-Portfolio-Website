@@ -5,6 +5,7 @@ import About from './sub-components/About'
 import Portfolio from './sub-components/Portfolio'
 import Apps from './sub-components/Apps'
 import Contact from './sub-components/Contact'
+import Skills from './sub-components/Skills'
 
 const Home = () => {
   return (
@@ -12,6 +13,7 @@ const Home = () => {
         <Hero />
         <Timeline />
         <About />
+        <Skills />
         <Portfolio />
         <Apps />
         <Contact />
