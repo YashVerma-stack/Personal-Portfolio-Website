@@ -11,7 +11,7 @@ const Timeline = () => {
           { withCredentials: true },
         );
 
-        console.log("Timeline API response:", data);
+
 
         setTimeline(data.timelines || []);
       } catch (error) {
