@@ -22,7 +22,7 @@ const About = () => {
         {/* Heading */}
         <h1 className="flex items-center gap-3 sm:gap-4 text-[2rem] sm:text-[2.75rem] md:text-[3rem] lg:text-[3.8rem] tracking-[8px] sm:tracking-[15px] font-extrabold whitespace-nowrap">
           ABOUT
-          <span className="text-tubeLight-effect font-extrabold">ME</span>
+          <span className="font-extrabold">ME</span>
         </h1>
 
         {/* Right Line */}

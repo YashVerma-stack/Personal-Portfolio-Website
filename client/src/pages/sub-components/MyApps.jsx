@@ -36,7 +36,7 @@ const MyApps = () => {
         <span className="flex-1 h-0.5 bg-slate-300"></span>
 
         {/* Heading */}
-        <h1 className="text-tubeLight-effect inline-flex! w-auto! text-[2rem] sm:text-[2.75rem] md:text-[3rem] lg:text-[3.8rem] tracking-[8px] sm:tracking-[15px] dancing_text font-extrabold whitespace-nowrap">
+        <h1 className=" inline-flex! w-auto! text-[2rem] sm:text-[2.75rem] md:text-[3rem] lg:text-[3.8rem] tracking-[8px] sm:tracking-[15px] dancing_text font-extrabold whitespace-nowrap">
           MY APPS
         </h1>
 

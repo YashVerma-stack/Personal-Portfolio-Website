@@ -28,9 +28,9 @@ const Hero = () => {
         <p>Online</p>
       </div>
       <h1 className="overflow-x-hidden text-[1.3rem] sm:text-[1.7rem] md:text-[2.8rem] tracking-[2px] mb-4 ">
-        Hey, I'm {user.fullName}
+        Hi, I'm {user.fullName}.
       </h1>
-      <h1 className="text-tubeLight-effect overflow-x-hidden text-[1.3rem] sm:text-[1.7rem] md:text-[2.8rem] tracking-[15px]">
+      <h1 className=" overflow-x-hidden text-[1.3rem] sm:text-[1.7rem] md:text-[2.8rem] tracking-[15px]">
         <Typewriter
           words={[
             "PYTHON DEVELOPER",

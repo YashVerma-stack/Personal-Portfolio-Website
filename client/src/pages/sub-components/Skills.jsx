@@ -33,8 +33,8 @@ const Skills = () => {
       <div className="w-full max-w-6xl mx-auto flex items-center justify-center gap-3 sm:gap-6">
         <span className="flex-1 h-0.5 bg-slate-300"></span>
 
-        <h1 className="text-tubeLight-effect inline-flex! w-auto! text-[2rem] sm:text-[2.75rem] md:text-[3rem] lg:text-[3.8rem] tracking-[8px] sm:tracking-[15px] dancing_text font-extrabold whitespace-nowrap">
-          SKILLS
+        <h1 className=" inline-flex! w-auto! text-[2rem] sm:text-[2.75rem] md:text-[3rem] lg:text-[3.8rem] tracking-[8px] sm:tracking-[15px] dancing_text font-extrabold whitespace-nowrap">
+          Tech Stack
         </h1>
 
         <span className="flex-1 h-0.5 bg-slate-300"></span>
