@@ -40,7 +40,7 @@ const About = () => {
             <img
               src={user.avatar?.url}
               alt={user.fullName || "Profile"}
-              className="bg-white p-2 sm:p-4 rotate-25 h-60 sm:h-85 md:h-87.5 lg:h-112.5 max-w-[85%] object-cover transition-transform duration-500 hover:rotate-0"
+              className="h-60 sm:h-85 md:h-87.5 lg:h-112.5 max-w-[85%] rounded-2xl border-2 border-border bg-background p-2 object-cover shadow-xl transition-all duration-500 hover:scale-[1.02]"
             />
           </div>
           <div className="flex justify-center flex-col tracking-[1px] text-xl gap-5">
