@@ -42,12 +42,10 @@ const Contact = () => {
             className="flex gap-4 items-center text-[1.85rem] sm:text-[2.75rem] md:text-[3rem] 
             lg:text-[3rem] leading-14 md:leading-16.75 lg:leading-22.5 
             tracking-[15px] mx-auto w-fit font-extrabold about-h1"
-            style={{
-              background: "hsl(222.2 84% 4.9%)",
-            }}
+            
           >
             CONTACT
-            <span className="text-tubeLight-effect font-extrabold">ME</span>
+            <span className="font-extrabold">ME</span>
           </h1>
           <span className="absolute w-full h-1 top-7 sm:top-7 
           md:top-8 lg:top-11 z-[-1] bg-slate-200"></span>
