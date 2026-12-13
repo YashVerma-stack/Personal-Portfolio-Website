@@ -3,23 +3,23 @@ import ErrorHandler from "../middlewares/error.js"
 import { Message } from '../models/messageSchema.js';
 
 export const sendMessage = catchAsyncErrors(async (req, res, next) => {
-    const { senderName, subject, message } = req.body || {};
+  const { senderName, senderEmail, message } = req.body || {};
 
-    if (!senderName || !subject || !message) {
-        return next(new ErrorHandler("Please Fill Full Form", 400));
-    }
+  if (!senderName || !senderEmail || !message) {
+    return next(new ErrorHandler("Please fill in all fields", 400));
+  }
 
-    const data = await Message.create({
-        senderName,
-        subject,
-        message
-    });
+  const data = await Message.create({
+    senderName,
+    senderEmail,
+    message,
+  });
 
-    res.status(200).json({
-        success: true,
-        message: "Message Sent",
-        data,
-    });
+  res.status(201).json({
+    success: true,
+    message: "Message sent successfully",
+    data,
+  });
 });
 
 export const getAllMessage = catchAsyncErrors(async(req, res, next) => {

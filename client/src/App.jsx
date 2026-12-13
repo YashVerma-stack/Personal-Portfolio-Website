@@ -16,7 +16,7 @@ function App() {
         </Routes>
 
         <Footer />
-        <ToastContainer position="bottom-right" theme="dark" />
+        <ToastContainer position="bottom-right" theme="auto" />
       </Router>
     </ThemeProvider>
   );

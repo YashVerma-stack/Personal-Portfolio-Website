@@ -7,22 +7,24 @@ const messageSchema = new mongoose.Schema({
         trim: true,
         minlength: [2, "Name must contain at least 2 characters!"],
     },
-    subject: {
+    senderEmail: {
         type: String,
-        required: [true, "Subject is required"],
+        required: [true, "Email is required"],
         trim: true,
-        minlength: [2, "Subject must contain at least 2 characters!"],
+        lowercase: true,
+        match: [/^\S+@\S+\.\S+$/, "Please enter a valid email"],
     },
+
     message: {
-        type: String,
-        required: [true, "Message is required"],
-        trim: true,
-        minlength: [2, "Message must contain at least 2 characters!"],
-    },
+    type: String,
+    required: [true, "Message is required"],
+    trim: true,
+    minlength: [2, "Message must contain at least 2 characters!"],
+},
     createdAt: {
-        type: Date,
-        default: Date.now
-    },
+    type: Date,
+    default: Date.now
+},
 });
 
 export const Message = mongoose.model("Message", messageSchema);

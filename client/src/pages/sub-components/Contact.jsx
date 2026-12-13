@@ -1,113 +1,252 @@
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+
+import React, { useEffect, useState } from "react";
 import axios from "axios";
-import React, { useState } from "react";
 import { toast } from "react-toastify";
+import { ArrowUpRight, Copy } from "lucide-react";
+
+import {
+  FaGithub,
+  FaLinkedin,
+  FaInstagram,
+} from "react-icons/fa";
 
 const Contact = () => {
-  const [senderName, setSenderName] = useState("");
-  const [subject, setSubject] = useState("");
-  const [message, setMessage] = useState("");
+  const [formData, setFormData] = useState({
+    senderName: "",
+    senderEmail: "",
+    message: "",
+  });
+
   const [loading, setLoading] = useState(false);
+    const [user, setUser] = useState({});
+  useEffect(() => {
+    const getMyProfile = async () => {
+      const { data } = await axios.get(
+        "http://localhost:4000/api/v1/user/me/portfolio",
+        { withCredentials: true },
+      );
+      setUser(data.user);
+    };
+    getMyProfile();
+  }, []);
+
+
+  const contactEmail = user.email;
+
+  const socialLinks = [
+    {
+      name: "LinkedIn",
+      url: user.linkedInURL,
+      icon: FaLinkedin,
+    },
+    {
+      name: "GitHub",
+      url: user.gitHubURL,
+      icon: FaGithub,
+    },
+    
+  ];
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
   const handleSendMessage = async (e) => {
     e.preventDefault();
-    setLoading(true);
-    await axios
-      .post(
+
+    try {
+      setLoading(true);
+
+      const { data } = await axios.post(
         "http://localhost:4000/api/v1/message/send",
-        { senderName, subject, message },
+        formData,
         {
           withCredentials: true,
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+          },
         }
-      )
-      .then((res) => {
-        toast.success(res.data.message);
-        setSenderName("");
-        setSubject("");
-        setMessage("");
-        setLoading(false);
-      })
-      .catch((error) => {
-        toast.error(error.response.data.message);
-        setLoading(false);
+      );
+
+      toast.success(data.message || "Message sent successfully!");
+
+      setFormData({
+        senderName: "",
+        senderEmail: "",
+        message: "",
       });
+    } catch (error) {
+      toast.error(
+        error.response?.data?.message || "Failed to send message."
+      );
+    } finally {
+      setLoading(false);
+    }
   };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contactEmail);
+      toast.success("Email copied successfully!");
+    } catch {
+      toast.error("Unable to copy email.");
+    }
+  };
+
   return (
-    <>
-      <div className="overflow-x-hidden">
-        <div className="relative mb-8">
-          <h1
-            className="flex gap-4 items-center text-[1.85rem] sm:text-[2.75rem] md:text-[3rem] 
-            lg:text-[3rem] leading-14 md:leading-16.75 lg:leading-22.5 
-            tracking-[15px] mx-auto w-fit font-extrabold about-h1"
-            
-          >
-            CONTACT
-            <span className="font-extrabold">ME</span>
-          </h1>
-          <span className="absolute w-full h-1 top-7 sm:top-7 
-          md:top-8 lg:top-11 z-[-1] bg-slate-200"></span>
-        </div>
-        <form onSubmit={handleSendMessage} className="flex flex-col gap-6">
-          <div className="flex flex-col gap-2 px-1.5">
-            <Label className="text-xl">Your Name</Label>
-            <Input
-              value={senderName}
-              onChange={(e) => setSenderName(e.target.value)}
-              placeholder="Your Name"
-            />
-          </div>
-          <div className="flex flex-col gap-2 px-1.5">
-            <Label className="text-xl">Subject</Label>
-            <Input
-              value={subject}
-              onChange={(e) => setSubject(e.target.value)}
-              placeholder="Subject"
-            />
-          </div>
-          <div className="flex flex-col gap-2 px-1.5">
-            <Label className="text-xl">Message</Label>
-            <Input
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder="Your Message"
-            />
-          </div>
-          <div className="flex justify-end">
-            {!loading ? (
-              <Button type="submit" className="w-full sm:w-52">SEND MESSAGE</Button>
-            ) : (
-              <button
-                disabled
-                type="button"
-                className="w-full sm:w-52 text-slate-900  bg-white hover:bg-slate-200 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 dark:bg-white dark:hover:bg-slate-200 dark:focus:ring-blue-800 inline-flex items-center"
+    <section
+      id="contact"
+      className="w-full overflow-hidden bg-background px-6 py-24 text-foreground sm:px-10 lg:px-20 lg:py-32 transition-colors duration-300"
+    >
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-24">
+
+        {/* LEFT SIDE */}
+        <div className="flex flex-col justify-between gap-14">
+          <div>
+            <h2 className="text-6xl font-bold tracking-tight sm:text-7xl lg:text-8xl">
+              Let's talk.
+            </h2>
+
+            <p className="mt-8 max-w-md text-lg leading-relaxed text-gray-400 sm:text-xl">
+              Whether it's a full-time role or a freelance
+              project, my inbox is open.
+            </p>
+
+            {/* Email */}
+            <div className="mt-14 flex flex-wrap items-center gap-4">
+              <a
+                href={`mailto:${contactEmail}`}
+                className="break-all text-xl font-semibold transition-colors hover:text-gray-400 sm:text-2xl"
               >
-                <svg
-                  aria-hidden="true"
-                  role="status"
-                  class="inline w-4 h-4 me-3 text-slate-950 animate-spin"
-                  viewBox="0 0 100 101"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z"
-                    fill="#E5E7EB"
-                  />
-                  <path
-                    d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z"
-                    fill="currentColor"
-                  />
-                </svg>
-                Sending...
+                {contactEmail}
+              </a>
+
+              <a
+                href={`mailto:${contactEmail}`}
+                aria-label="Send email"
+                className="transition-transform hover:-translate-y-1"
+              >
+                <ArrowUpRight size={25} />
+              </a>
+
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                aria-label="Copy email"
+                className="rounded-xl border border-white/20 p-3 transition-all hover:bg-white hover:text-black"
+              >
+                <Copy size={21} />
               </button>
-            )}
+            </div>
           </div>
+
+          {/* Social links */}
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-5">
+            {socialLinks.map(({ name, url, icon: Icon }) => (
+              <a
+                key={name}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-base font-medium transition-colors hover:text-gray-400"
+              >
+                <Icon size={22} />
+                {name}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* RIGHT SIDE - CONTACT FORM */}
+        <form
+          onSubmit={handleSendMessage}
+          className="flex flex-col gap-10"
+        >
+          <div className="grid grid-cols-1 gap-9 sm:grid-cols-2">
+
+            {/* Name */}
+            <div>
+              <label
+                htmlFor="senderName"
+                className="mb-5 block text-sm font-semibold"
+              >
+                Your name
+              </label>
+
+              <input
+                id="senderName"
+                name="senderName"
+                type="text"
+                value={formData.senderName}
+                onChange={handleChange}
+                placeholder="What should I call you?"
+                minLength={2}
+                required
+                className="w-full border-b border-border bg-transparent pb-5 text-lg text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary"
+              />
+            </div>
+
+            {/* Email */}
+            <div>
+              <label
+                htmlFor="senderEmail"
+                className="mb-5 block text-sm font-semibold"
+              >
+                Email address
+              </label>
+
+              <input
+                id="senderEmail"
+                name="senderEmail"
+                type="email"
+                value={formData.senderEmail}
+                onChange={handleChange}
+                placeholder="you@company.com"
+                required
+                className="w-full border-b border-border bg-transparent pb-5 text-lg text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary"
+              />
+            </div>
+          </div>
+
+          {/* Message */}
+          <div>
+            <label
+              htmlFor="message"
+              className="mb-5 block text-sm font-semibold"
+            >
+              What do you have in mind?
+            </label>
+
+            <textarea
+              id="message"
+              name="message"
+              value={formData.message}
+              onChange={handleChange}
+              placeholder="A little about your opportunity or project..."
+              minLength={2}
+              required
+              rows={5}
+              className="w-full resize-y border-b border-border bg-transparent pb-5 text-lg text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary"
+            />
+          </div>
+
+          {/* Submit */}
+          <button
+            type="submit"
+            disabled={loading}
+            className="flex w-fit items-center gap-5 rounded-lg bg-primary px-7 py-5 font-semibold text-primary-foreground transition-all hover:-translate-y-1 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {loading ? "Sending..." : "Create email draft"}
+            <ArrowUpRight size={23} />
+          </button>
         </form>
       </div>
-    </>
+    </section>
   );
 };
 

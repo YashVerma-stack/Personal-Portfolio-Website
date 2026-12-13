@@ -12,12 +12,15 @@ import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import SpecialLoadingButton from "./SpecialLoadingButton";
-import { clearAllMessageErrors, deleteMessage, getAllMessages, resetMessagesSlice } from "@/store/slices/messagesSlice";
+import {
+  clearAllMessageErrors,
+  deleteMessage,
+  getAllMessages,
+  resetMessagesSlice,
+} from "@/store/slices/messagesSlice";
 import { toast } from "react-toastify";
 
 const Messages = () => {
-
-
   const { messages, loading, error, message } = useSelector(
     (state) => state.messages,
   );
@@ -27,23 +30,21 @@ const Messages = () => {
 
   const handleMessageDelete = (id) => {
     setMessageId(id);
-    dispatch(deleteMessage(id))
+    dispatch(deleteMessage(id));
   };
 
   useEffect(() => {
-    if(error) {
+    if (error) {
       toast.error(error);
       dispatch(clearAllMessageErrors());
     }
 
-    if(message) {
+    if (message) {
       toast.success(message);
       dispatch(resetMessagesSlice());
       dispatch(getAllMessages());
     }
   }, [dispatch, error, message, loading]);
-  
-
 
   return (
     <>
@@ -59,27 +60,32 @@ const Messages = () => {
                 {messages && messages.length > 0 ? (
                   messages.map((element) => {
                     return (
-                      <Card key={element._id} className="grid gap-2">
+                      <Card key={element._id} className="grid gap-3 p-4">
                         <CardDescription className="text-slate-950">
-                          <span className="font-bold mr-2">Sender Name: </span>
+                          <span className="mr-2 font-bold">Sender Name:</span>
                           {element.senderName}
                         </CardDescription>
 
                         <CardDescription className="text-slate-950">
-                          <span className="font-bold mr-2">Subject: </span>
-                          {element.subject}
+                          <span className="mr-2 font-bold">Email:</span>
+                          <a
+                            href={`mailto:${element.senderEmail}`}
+                            className="text-blue-600 hover:underline"
+                          >
+                            {element.senderEmail}
+                          </a>
                         </CardDescription>
 
                         <CardDescription className="text-slate-950">
-                          <span className="font-bold mr-2">Message: </span>
+                          <span className="mr-2 font-bold">Message:</span>
                           {element.message}
                         </CardDescription>
 
                         <CardFooter className="justify-end">
                           {loading && messageId === element._id ? (
                             <SpecialLoadingButton
-                              width={"w-32"}
-                              content={"Deleting"}
+                              width="w-32"
+                              content="Deleting"
                             />
                           ) : (
                             <Button

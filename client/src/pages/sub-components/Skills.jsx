@@ -1,4 +1,3 @@
-
 import { Card } from "@/components/ui/card";
 import axios from "axios";
 import React, { useEffect, useState } from "react";
@@ -27,17 +26,17 @@ const Skills = () => {
   }, []);
 
   return (
-    <div className="w-full flex flex-col gap-8 sm:gap-12">
+    <div className="w-full flex flex-col gap-8 sm:gap-12 text-foreground transition-colors duration-300">
 
       {/* Skills Heading */}
       <div className="w-full max-w-6xl mx-auto flex items-center justify-center gap-3 sm:gap-6">
-        <span className="flex-1 h-0.5 bg-slate-300"></span>
+        <span className="flex-1 h-0.5 bg-border"></span>
 
-        <h1 className=" inline-flex! w-auto! text-[2rem] sm:text-[2.75rem] md:text-[3rem] lg:text-[3.8rem] tracking-[8px] sm:tracking-[15px] dancing_text font-extrabold whitespace-nowrap">
+        <h1 className="inline-flex w-auto text-[2rem] sm:text-[2.75rem] md:text-[3rem] lg:text-[3.8rem] tracking-[8px] sm:tracking-[15px] dancing_text font-extrabold whitespace-nowrap text-foreground">
           Tech Stack
         </h1>
 
-        <span className="flex-1 h-0.5 bg-slate-300"></span>
+        <span className="flex-1 h-0.5 bg-border"></span>
       </div>
 
       {/* Skills Grid */}
@@ -45,7 +44,7 @@ const Skills = () => {
         {skills.map((element) => (
           <Card
             key={element._id}
-            className="min-h-36 sm:min-h-44 p-5 flex flex-col justify-center items-center gap-4 text-center bg-transparent border border-slate-800 shadow-none hover:border-slate-500 hover:-translate-y-1 transition-all duration-300"
+            className="min-h-36 sm:min-h-44 p-5 flex flex-col justify-center items-center gap-4 text-center bg-card text-card-foreground border border-border shadow-sm hover:border-primary/50 hover:-translate-y-1 hover:shadow-md transition-all duration-300"
           >
             {/* SVG Center */}
             <div className="w-full h-16 sm:h-24 flex items-center justify-center">
@@ -57,7 +56,7 @@ const Skills = () => {
             </div>
 
             {/* Skill Name Center */}
-            <p className="text-white text-sm sm:text-base font-semibold text-center">
+            <p className="text-foreground text-sm sm:text-base font-semibold text-center">
               {element.title}
             </p>
           </Card>
