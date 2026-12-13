@@ -27,7 +27,7 @@ const UpdateProject = () => {
   const [technologies, setTechnologies] = useState("");
   const [stack, setStack] = useState("");
   const [gitRepoLink, setGitRepoLink] = useState("");
-  const [deployed, setDeployed] = useState("");
+  const [deployed, setDeployed] = useState("false");
   const [projectLink, setProjectLink] = useState("");
   const [projectBanner, setProjectBanner] = useState("");
   const [projectBannerPreview, setProjectBannerPreview] = useState("");
@@ -56,7 +56,15 @@ const UpdateProject = () => {
           setTitle(res.data.project.title);
           setDescription(res.data.project.description);
           setStack(res.data.project.stack);
-          setDeployed(res.data.project.deployed);
+          const deployedValue = res.data.project.deployed;
+
+          setDeployed(
+            deployedValue === true ||
+              deployedValue === "true" ||
+              deployedValue === "Yes"
+              ? "true"
+              : "false",
+          );
           setTechnologies(res.data.project.technologies);
           setGitRepoLink(res.data.project.gitRepoLink);
           setProjectLink(res.data.project.projectLink);
@@ -248,18 +256,14 @@ const UpdateProject = () => {
                   </label>
                   <div className="mt-2">
                     <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600">
-                      <Select
-                        value={deployed}
-                        onValueChange={(selectedValue) =>
-                          setDeployed(selectedValue)
-                        }
-                      >
+                      <Select value={deployed} onValueChange={setDeployed}>
                         <SelectTrigger>
                           <SelectValue placeholder="Is this project deployed?" />
                         </SelectTrigger>
+
                         <SelectContent>
-                          <SelectItem value="Yes">Yes</SelectItem>
-                          <SelectItem value="No">No</SelectItem>
+                          <SelectItem value="true">Yes</SelectItem>
+                          <SelectItem value="false">No</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>

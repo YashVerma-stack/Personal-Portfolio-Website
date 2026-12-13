@@ -7,7 +7,10 @@ const projectSchema = new mongoose.Schema({
     projectLink: String,
     technologies: String,
     stack: String,
-    deployed: String,
+    deployed: {
+        type: Boolean,
+        default: false,
+    },
     projectBanner: {
         public_id: {
             type: String,
