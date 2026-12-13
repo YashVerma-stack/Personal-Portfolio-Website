@@ -65,8 +65,8 @@ const HomeNavbar = () => {
   return (
     <>
       {/* Navbar */}
-      <header className="fixed left-0 top-7 z-[60] w-full px-4">
-        <nav className="portfolio-navbar relative mx-auto flex h-[72px] w-full max-w-[386px] items-center justify-between rounded-[25px] px-5 shadow-lg">
+      <header className="fixed left-0 top-7 z-60 w-full px-4">
+        <nav className="portfolio-navbar relative mx-auto flex h-18 w-full max-w-96.5 items-center justify-between rounded-[25px] px-5 shadow-lg">
           <a
             href="#home"
             onClick={closeMenu}
@@ -96,7 +96,7 @@ const HomeNavbar = () => {
               onClick={() => setMenuOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}
-              className="menu-button flex h-[44px] w-[54px] items-center justify-center rounded-xl bg-[#f5f5f5] text-black"
+              className="menu-button flex h-11 w-13.5 items-center justify-center rounded-xl bg-[#f5f5f5] text-black"
             >
               <span className="menu-dots">
                 <span />
