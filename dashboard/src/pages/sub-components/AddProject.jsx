@@ -12,7 +12,13 @@ import {
 } from "@/store/slices/projectSlice";
 import { toast } from "react-toastify";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 const AddProject = () => {
   const [title, setTitle] = useState("");
@@ -128,18 +134,23 @@ const AddProject = () => {
                   </Label>
                   <div className="mt-2">
                     <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600">
-                      <Select value={stack} onValueChange={(selectedValue) => setStack(selectedValue)} >
+                      <Select
+                        value={stack}
+                        onValueChange={(selectedValue) =>
+                          setStack(selectedValue)
+                        }
+                      >
                         <SelectTrigger>
                           <SelectValue placeholder="Select Project Stack" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="Full Stack" >Full Stack</SelectItem>
-                          <SelectItem value="MERN" >MERN Stack</SelectItem>
-                          <SelectItem value="MEVN" >MEVN Stack</SelectItem>
-                          <SelectItem value="MEAN" >MEAN Stack</SelectItem>
-                          <SelectItem value="PERN" >PERN Stack</SelectItem>
-                          <SelectItem value="NEXT.JS" >NEXT.JS</SelectItem>
-                          <SelectItem value="REACT.JS" >REACT.JS</SelectItem>
+                          <SelectItem value="Full Stack">Full Stack</SelectItem>
+                          <SelectItem value="MERN">MERN Stack</SelectItem>
+                          <SelectItem value="MEVN">MEVN Stack</SelectItem>
+                          <SelectItem value="MEAN">MEAN Stack</SelectItem>
+                          <SelectItem value="PERN">PERN Stack</SelectItem>
+                          <SelectItem value="NEXT.JS">NEXT.JS</SelectItem>
+                          <SelectItem value="REACT.JS">REACT.JS</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
@@ -152,13 +163,14 @@ const AddProject = () => {
                   </Label>
                   <div className="mt-2">
                     <div className="flex rounded-md shadow-sm ring-1 ring-inset ring-gray-300 focus-within:ring-2 focus-within:ring-inset focus-within:ring-indigo-600">
-                      <Select value={deployed} onValueChange={(selectedValue) => setDeployed(selectedValue)} >
+                      <Select value={deployed} onValueChange={setDeployed}>
                         <SelectTrigger>
                           <SelectValue placeholder="Is this project deployed?" />
                         </SelectTrigger>
+
                         <SelectContent>
-                          <SelectItem value="Yes" >Yes</SelectItem>
-                          <SelectItem value="No" >No</SelectItem>
+                          <SelectItem value="true">Yes</SelectItem>
+                          <SelectItem value="false">No</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
@@ -262,7 +274,10 @@ const AddProject = () => {
                 Add Project
               </Button>
             ) : (
-              <SpecialLoadingButton content={"Adding New Project"} width={'w-56'} />
+              <SpecialLoadingButton
+                content={"Adding New Project"}
+                width={"w-56"}
+              />
             )}
           </div>
         </form>

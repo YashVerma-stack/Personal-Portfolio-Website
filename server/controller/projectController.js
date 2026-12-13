@@ -25,7 +25,9 @@ export const addNewProject = catchAsyncErrors(async (req, res, next) => {
         !projectLink ||
         !technologies ||
         !stack ||
-        !deployed
+        deployed === undefined ||
+        deployed === null ||
+        deployed === ""
     ) {
         return next(new ErrorHandler("Please Provide All Details!", 400));
     }
