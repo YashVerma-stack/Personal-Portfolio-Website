@@ -35,8 +35,9 @@ const MyApps = () => {
         <span className="flex-1 h-0.5 bg-border"></span>
 
         {/* Heading */}
-        <h1 className="inline-flex w-auto text-[2rem] sm:text-[2.75rem] md:text-[3rem] lg:text-[3.8rem] tracking-[8px] sm:tracking-[15px] dancing_text font-extrabold whitespace-nowrap text-foreground">
+        <h1 className="flex items-center gap-3 sm:gap-4 text-[2rem] sm:text-[2.75rem] md:text-[3rem] lg:text-[3.8rem] tracking-[8px] sm:tracking-[15px] font-extrabold whitespace-nowrap">
           MY APPS
+          
         </h1>
 
         {/* Right Line */}
