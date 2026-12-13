@@ -3,7 +3,7 @@ import Hero from './sub-components/Hero'
 import Timeline from './sub-components/Timeline'
 import About from './sub-components/About'
 import Portfolio from './sub-components/Portfolio'
-import Apps from './sub-components/Apps'
+import MyApps from './sub-components/MyApps'
 import Contact from './sub-components/Contact'
 import Skills from './sub-components/Skills'
 
@@ -15,7 +15,7 @@ const Home = () => {
         <About />
         <Skills />
         <Portfolio />
-        <Apps />
+        <MyApps />
         <Contact />
     </article>
   )
