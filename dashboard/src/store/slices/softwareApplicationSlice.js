@@ -78,7 +78,7 @@ export const getAllSoftwareApplications = () => async (dispatch) => {
     dispatch(softwareApplicationSlice.actions.getAllSoftwareApplicationsRequest());
     try {
         const { data } = await axios.get(
-            "http://localhost:4000/api/v1/softwareapplication/getall",
+            "https://portfolio-server-6e7i.onrender.com/api/v1/softwareapplication/getall",
             { withCredentials: true }
         );
         dispatch(
@@ -96,7 +96,7 @@ export const addNewSoftwareApplication = (data) => async (dispatch) => {
     dispatch(softwareApplicationSlice.actions.addNewSoftwareRequest());
     try {
         const response = await axios.post(
-            "http://localhost:4000/api/v1/softwareapplication/add", data,
+            "https://portfolio-server-6e7i.onrender.com/api/v1/softwareapplication/add", data,
             { withCredentials: true, headers: { "Content-Type": "multipart/form-data" }, }
         );
         dispatch(
@@ -114,7 +114,7 @@ export const deleteSotfwareApplication = (id) => async (dispatch) => {
   dispatch(softwareApplicationSlice.actions.deleteApplicationRequest());
   try {
     const {data} = await axios.delete(
-      `http://localhost:4000/api/v1/softwareapplication/delete/${id}`,
+      `https://portfolio-server-6e7i.onrender.com/api/v1/softwareapplication/delete/${id}`,
       {
         withCredentials: true,
       }

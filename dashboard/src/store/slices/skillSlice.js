@@ -93,7 +93,7 @@ export const getAllSkills = () => async (dispatch) => {
     dispatch(skillSlice.actions.getAllSkillsRequest());
     try {
         const { data } = await axios.get(
-            "http://localhost:4000/api/v1/skill/getall",
+            "https://portfolio-server-6e7i.onrender.com/api/v1/skill/getall",
             { withCredentials: true }
         );
         dispatch(
@@ -111,7 +111,7 @@ export const addNewSkill = (data) => async (dispatch) => {
     dispatch(skillSlice.actions.addNewSkillRequest());
     try {
         const response = await axios.post(
-            "http://localhost:4000/api/v1/skill/add", data,
+            "https://portfolio-server-6e7i.onrender.com/api/v1/skill/add", data,
             { withCredentials: true, headers: { "Content-Type": "multipart/form-data" }, }
         );
         dispatch(
@@ -129,7 +129,7 @@ export const deleteSkill = (id) => async (dispatch) => {
   dispatch(skillSlice.actions.deleteSkillRequest());
   try {
     const {data} = await axios.delete(
-      `http://localhost:4000/api/v1/skill/delete/${id}`,
+      `https://portfolio-server-6e7i.onrender.com/api/v1/skill/delete/${id}`,
       {
         withCredentials: true,
       }
@@ -146,7 +146,7 @@ export const deleteSkill = (id) => async (dispatch) => {
 export const updateSkill = (id, proficiency) => async(dispatch) => {
     dispatch(skillSlice.actions.updateSkillRequest());
     try {
-        const {data} = await axios.put(`http://localhost:4000/api/v1/skill/update/${id}`, {proficiency}, {
+        const {data} = await axios.put(`https://portfolio-server-6e7i.onrender.com/api/v1/skill/update/${id}`, {proficiency}, {
             withCredentials: true,
             headers: {"Content-Type": "application/json"}
         });
