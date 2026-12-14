@@ -26,17 +26,17 @@ const Portfolio = () => {
 
   {/* Desktop Heading */}
   <h1 className="hidden sm:flex items-center gap-4 text-[2.75rem] md:text-[3rem] lg:text-[3.8rem] tracking-[15px] font-extrabold whitespace-nowrap">
-    Fetured
+    FETURED
     <span className="inline-flex! w-auto! font-extrabold">
-      Projects
+      PROJECTS
     </span>
   </h1>
 
   {/* Mobile Heading */}
   <h1 className="flex sm:hidden items-center gap-3 text-2xl tracking-[6px] font-extrabold whitespace-nowrap">
-    Fetured
+    FETURED
     <span className=" inline-flex! w-auto! font-extrabold">
-      Projects
+      PROJECTS
     </span>
   </h1>
 
