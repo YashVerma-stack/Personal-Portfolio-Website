@@ -1,11 +1,10 @@
-
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Moon, Sun, X, ArrowUpRight } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
 
 const HomeNavbar = () => {
-  const [name, setName] = useState("Yash");
+  const [name, setName] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
     const [user, setUser] = useState({});
@@ -34,7 +33,7 @@ const HomeNavbar = () => {
     const fetchUser = async () => {
       try {
         const { data } = await axios.get(
-          `${import.meta.env.VITE_API_URL}/user/portfolio`
+          `http://localhost:4000/api/v1/user/me/portfolio`
         );
 
         if (data.success && data.user?.fullName) {
