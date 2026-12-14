@@ -93,15 +93,23 @@ export const login = catchAsyncErrors(async (req, res, next) => {
     generateToken(user, "Logged In", 200, res);
 })
 
+
 export const logout = catchAsyncErrors(async (req, res, next) => {
-    res.status(200).cookie("token", "", {
-        expires: new Date(Date.now()),
-        httpOnly: true,
-    }).json({
-        success: true,
-        message: "Logged Out",
+  res
+    .status(200)
+    .cookie("token", "", {
+      expires: new Date(0),
+      httpOnly: true,
+      secure: true,
+      sameSite: "none",
+      path: "/",
     })
+    .json({
+      success: true,
+      message: "Logged Out",
+    });
 });
+
 
 export const getUser = catchAsyncErrors(async (req, res, next) => {
     const user = await User.findById(req.user.id);

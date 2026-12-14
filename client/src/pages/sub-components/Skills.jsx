@@ -9,7 +9,7 @@ const Skills = () => {
     const getMySkills = async () => {
       try {
         const { data } = await axios.get(
-          "http://localhost:4000/api/v1/skill/getall",
+          "https://portfolio-server-6e7i.onrender.com/api/v1/skill/getall",
           { withCredentials: true },
         );
 

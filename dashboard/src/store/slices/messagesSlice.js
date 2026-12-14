@@ -63,7 +63,7 @@ export const getAllMessages = () => async (dispatch) => {
   dispatch(messageSlice.actions.getAllMessagesRequest());
   try {
     const {data} = await axios.get(
-      "http://localhost:4000/api/v1/message/getall",
+      "https://portfolio-server-6e7i.onrender.com/api/v1/message/getall",
       { withCredentials: true }
     );
     dispatch(
@@ -81,7 +81,7 @@ export const deleteMessage = (id) => async (dispatch) => {
   dispatch(messageSlice.actions.deleteMessageRequest());
   try {
     const {data} = await axios.delete(
-      `http://localhost:4000/api/v1/message/delete/${id}`,
+      `https://portfolio-server-6e7i.onrender.com/api/v1/message/delete/${id}`,
       {
         withCredentials: true,
       }
