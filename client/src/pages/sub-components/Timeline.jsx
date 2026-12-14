@@ -1,65 +1,291 @@
+
 import axios from "axios";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 const Timeline = () => {
   const [timeline, setTimeline] = useState([]);
+  const [isVisible, setIsVisible] = useState(false);
+  const timelineRef = useRef(null);
+
+  // Fetch Timeline
   useEffect(() => {
     const getMyTimeline = async () => {
       try {
         const { data } = await axios.get(
           "http://localhost:4000/api/v1/timeline/getall",
-          { withCredentials: true },
+          { withCredentials: true }
         );
-
-
 
         setTimeline(data.timelines || []);
       } catch (error) {
         console.error(
           "Timeline fetching error:",
-          error.response?.data || error.message,
+          error.response?.data || error.message
         );
       }
     };
 
     getMyTimeline();
   }, []);
+
+  // Observe Timeline Visibility
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      {
+        threshold: 0.25,
+      }
+    );
+
+    const section = timelineRef.current;
+
+    if (section) {
+      observer.observe(section);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  // Current Role
+  const isCurrentRole = (element) => {
+    const endDate = element.timeline?.to;
+
+    return (
+      !endDate ||
+      String(endDate).toLowerCase() === "present"
+    );
+  };
+
+  // Create one continuous SVG path
+  const createTimelinePath = (count) => {
+    if (count < 2) return "";
+
+    const points = Array.from({ length: count }, (_, index) => ({
+      x: ((index + 0.5) / count) * 1000,
+      y: index % 2 === 0 ? 45 : 135,
+    }));
+
+    let path = `M ${points[0].x} ${points[0].y}`;
+
+    for (let i = 0; i < points.length - 1; i++) {
+      const current = points[i];
+      const next = points[i + 1];
+
+      const mid = (current.x + next.x) / 2;
+
+      path += `
+        C ${mid} ${current.y},
+          ${mid} ${next.y},
+          ${next.x} ${next.y}
+      `;
+    }
+
+    return path;
+  };
+
+  const timelinePath = createTimelinePath(timeline.length);
+
   return (
-    <div>
-      <h1 className="overflow-x-hidden text-[2rem] sm:text-[1.75rem] md:text-[2.2rem] lg:text-[2.8rem] mb-4 font-extrabold">
-        Timeline
-      </h1>
-      <ol className="relative border-s border-gray-200 dark:border-gray-700">
-        {timeline &&
-          timeline.map((element) => {
-            return (
-              <li className="mb-10 ms-6" key={element._id}>
-                <span className="absolute flex items-center justify-center w-6 h-6 bg-blue-100 rounded-full -inset-s-3 ring-8 ring-white dark:ring-gray-900 dark:bg-blue-900">
-                  <svg
-                    className="w-2.5 h-2.5 text-blue-800 dark:text-blue-300"
-                    aria-hidden="true"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
+    <section
+      ref={timelineRef}
+      className="w-full py-16 text-white overflow-hidden"
+    >
+      <style>{`
+        @keyframes drawTimeline {
+          from {
+            stroke-dashoffset: 1;
+          }
+
+          to {
+            stroke-dashoffset: 0;
+          }
+        }
+
+        .timeline-progress {
+          stroke-dasharray: 1;
+          stroke-dashoffset: 1;
+        }
+
+        .timeline-progress.is-active {
+          animation: drawTimeline 3s linear forwards;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .timeline-progress.is-active {
+            animation: none;
+            stroke-dashoffset: 0;
+          }
+        }
+      `}</style>
+
+      {/* Heading */}
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 mb-16">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
+          My Journey<span className="text-neutral-500">.</span>
+        </h1>
+
+        <p className="mt-4 text-sm sm:text-base text-neutral-400">
+          My professional experience and educational background.
+        </p>
+      </div>
+
+      {/* Desktop Timeline */}
+      {timeline.length > 0 && (
+        <div className="hidden lg:block max-w-375 mx-auto px-8 xl:px-12">
+          <div className="relative">
+
+            {/* Continuous SVG Timeline */}
+            {timeline.length > 1 && (
+              <svg
+                className="absolute top-0 left-0 w-full h-42.5 overflow-visible pointer-events-none"
+                viewBox="0 0 1000 170"
+                preserveAspectRatio="none"
+                fill="none"
+              >
+                {/* Background Dotted Line */}
+                <path
+                  d={timelinePath}
+                  stroke="#777777"
+                  strokeWidth="1.5"
+                  strokeDasharray="2 8"
+                  strokeLinecap="round"
+                  vectorEffect="non-scaling-stroke"
+                />
+
+                {/* Continuous Animated Solid Line */}
+                <path
+                  key={timeline.map((item) => item._id).join("-")}
+                  d={timelinePath}
+                  pathLength="1"
+                  stroke="white"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  vectorEffect="non-scaling-stroke"
+                  className={`timeline-progress ${
+                    isVisible ? "is-active" : ""
+                  }`}
+                />
+              </svg>
+            )}
+
+            {/* Timeline Items */}
+            <div
+              className="grid gap-0"
+              style={{
+                gridTemplateColumns: `repeat(${timeline.length}, minmax(0, 1fr))`,
+              }}
+            >
+              {timeline.map((element, index) => {
+                const isTop = index % 2 === 0;
+                const current = isCurrentRole(element);
+
+                return (
+                  <div
+                    key={element._id}
+                    className="relative min-w-0 min-h-130"
                   >
-                    <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z" />
-                  </svg>
-                </span>
-                <h3 className="mb-1 text-lg font-semibold text-gray-900 dark:text-white">
+                    {/* Circle Node */}
+                    <div
+                      className={`absolute left-1/2 -translate-x-1/2 z-10
+                        w-12 h-12 rounded-full border border-neutral-500
+                        bg-[#191919] flex items-center justify-center
+                        ${isTop ? "top-5.25" : "top-27.75"}
+                      `}
+                    >
+                      <span className="w-3 h-3 rounded-full bg-white" />
+                    </div>
+
+                    {/* Timeline Content */}
+                    <div
+                      className="absolute left-0 right-0 px-2"
+                      style={{
+                        top: isTop ? "100px" : "190px",
+                      }}
+                    >
+                      {/* Current Role */}
+                      {current && (
+                        <span className="inline-block bg-white text-black text-xs font-medium px-3 py-2 rounded-md mb-4">
+                          Current Role
+                        </span>
+                      )}
+
+                      {/* Date */}
+                      <p className="text-sm text-neutral-400 mb-6">
+                        {element.timeline?.from || ""}
+                        {" – "}
+                        {element.timeline?.to || "Present"}
+                      </p>
+
+                      {/* Title */}
+                      <h2 className="text-xl xl:text-2xl font-bold leading-tight mb-5 wrap-break-word">
+                        {element.title}
+                      </h2>
+
+                      {/* Description */}
+                      <p className="text-sm text-neutral-400 leading-7 whitespace-pre-line wrap-break-word">
+                        {element.description}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Mobile and Tablet Timeline */}
+      <div className="lg:hidden max-w-2xl mx-auto px-6">
+        <div className="relative border-l border-dotted border-neutral-500 ml-3 pl-8 space-y-12">
+
+          {timeline.map((element) => {
+            const current = isCurrentRole(element);
+
+            return (
+              <div key={element._id} className="relative">
+
+                {/* Circle */}
+                <div className="absolute -left-10.5 top-1 w-5 h-5 rounded-full border border-neutral-400 bg-[#191919] flex items-center justify-center">
+                  <span className="w-2 h-2 bg-white rounded-full" />
+                </div>
+
+                {current && (
+                  <span className="inline-block bg-white text-black text-xs px-3 py-2 rounded-md mb-4">
+                    Current Role
+                  </span>
+                )}
+
+                <p className="text-sm text-neutral-400 mb-3">
+                  {element.timeline?.from || ""}
+                  {" – "}
+                  {element.timeline?.to || "Present"}
+                </p>
+
+                <h2 className="text-xl sm:text-2xl font-bold mb-4">
                   {element.title}
-                </h3>
-                <time className="block mb-2 text-sm font-normal leading-none text-gray-400 dark:text-gray-500">
-                  {element.timeline.from} -{" "}
-                  {element.timeline.to ? element.timeline.to : "Present"}
-                </time>
-                <p className="text-base font-normal text-gray-500 dark:text-gray-400">
+                </h2>
+
+                <p className="text-sm sm:text-base text-neutral-400 leading-7 whitespace-pre-line">
                   {element.description}
                 </p>
-              </li>
+
+              </div>
             );
           })}
-      </ol>
-    </div>
+
+        </div>
+      </div>
+
+      {/* Empty State */}
+      {timeline.length === 0 && (
+        <p className="text-center text-neutral-400 py-10">
+          No timeline information available.
+        </p>
+      )}
+
+    </section>
   );
 };
 
