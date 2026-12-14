@@ -13,7 +13,7 @@ const Hero = () => {
       try {
         const { data } = await axios.get(
           "https://portfolio-server-6e7i.onrender.com/api/v1/user/me/portfolio",
-          { withCredentials: true }
+          { withCredentials: true },
         );
 
         setUser(data.user);
@@ -27,12 +27,9 @@ const Hero = () => {
 
   return (
     <section className="w-full text-foreground transition-colors duration-300">
-
       <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] items-center gap-10 lg:gap-6">
-
         {/* LEFT SIDE - INTRODUCTION */}
         <div className="order-2 lg:order-1">
-
           {/* Availability */}
           <div className="mb-4 flex items-center gap-2">
             <span className="relative flex h-2.5 w-2.5">
@@ -48,9 +45,7 @@ const Hero = () => {
           {/* Introduction */}
           <h1 className="mb-4 text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl xl:text-6xl">
             Hi, I'm{" "}
-            <span className="font-bold">
-              {user.fullName || "Developer"}.
-            </span>
+            <span className="font-bold">{user.fullName || "Developer"}.</span>
           </h1>
 
           {/* Animated Designations */}
@@ -72,7 +67,6 @@ const Hero = () => {
 
           {/* Social Links */}
           <div className="mt-7 flex w-fit items-center gap-5 rounded-2xl border border-border bg-card px-5 py-3 shadow-sm">
-
             <a
               href={user.gitHubURL || "https://github.com/YashVerma-stack"}
               target="_blank"
@@ -83,19 +77,19 @@ const Hero = () => {
             </a>
 
             <a
-              href={user.linkedInURL || "https://www.linkedin.com/in/yash1verma/"}
+              href={
+                user.linkedInURL || "https://www.linkedin.com/in/yash1verma/"
+              }
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
             >
               <FaLinkedin className="h-7 w-7 text-sky-600 transition-transform hover:scale-110 dark:text-sky-400" />
             </a>
-
           </div>
 
           {/* Action Buttons */}
           <div className="mt-6 flex flex-wrap gap-3 md:mt-8">
-
             <a
               href={user.gitHubURL || "https://github.com/YashVerma-stack"}
               target="_blank"
@@ -122,21 +116,17 @@ const Hero = () => {
                 </Button>
               </a>
             )}
-
           </div>
 
           {/* About Me */}
           <p className="mt-8 max-w-3xl text-base leading-8 tracking-wide text-muted-foreground sm:text-lg">
             {user.aboutMe}
           </p>
-
         </div>
 
         {/* RIGHT SIDE - CHARACTER IMAGE */}
-        <div className="order-1 lg:order-2 flex justify-center lg:justify-end">
-
+        <div className="order-1 lg:order-2 flex justify-center lg:justify-end pt-16 lg:pt-0">
           <div className="relative w-full max-w-75 sm:max-w-87.5 lg:max-w-105">
-
             {/* Background Glow */}
             <div className="absolute inset-10 rounded-full bg-primary/10 blur-3xl" />
 
@@ -147,15 +137,11 @@ const Hero = () => {
               className="relative z-10 w-full h-87.5 sm:h-107.5 lg:h-130 object-contain object-bottom transition-transform duration-500 hover:scale-105"
               loading="eager"
             />
-
           </div>
-
         </div>
-
       </div>
 
       <hr className="my-8 border-border md:my-10" />
-
     </section>
   );
 };
