@@ -1,3 +1,4 @@
+
 import { ToastContainer } from "react-toastify";
 import "./App.css";
 import { ThemeProvider } from "./components/theme-provider";
@@ -5,6 +6,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import ProjectView from "./pages/ProjectView";
 import Footer from "./pages/sub-components/Footer";
+import AskAI from "./components/AskAI";
 
 function App() {
   return (
@@ -16,6 +18,8 @@ function App() {
         </Routes>
 
         <Footer />
+        <AskAI />
+
         <ToastContainer position="bottom-right" theme="auto" />
       </Router>
     </ThemeProvider>

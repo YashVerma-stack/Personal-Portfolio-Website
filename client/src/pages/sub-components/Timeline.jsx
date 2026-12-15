@@ -58,7 +58,7 @@ const Timeline = () => {
     );
   };
 
-  // Create one continuous SVG path
+  // Create Continuous SVG Path
   const createTimelinePath = (count) => {
     if (count < 2) return "";
 
@@ -90,7 +90,7 @@ const Timeline = () => {
   return (
     <section
       ref={timelineRef}
-      className="w-full py-16 text-white overflow-hidden"
+      className="w-full py-16 overflow-hidden bg-background text-foreground transition-colors duration-300"
     >
       <style>{`
         @keyframes drawTimeline {
@@ -122,11 +122,11 @@ const Timeline = () => {
 
       {/* Heading */}
       <div className="max-w-7xl mx-auto px-6 sm:px-10 mb-16">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
-          My Journey<span className="text-neutral-500">.</span>
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+          My Journey<span className="text-muted-foreground">.</span>
         </h1>
 
-        <p className="mt-4 text-sm sm:text-base text-neutral-400">
+        <p className="mt-4 text-sm sm:text-base text-muted-foreground">
           My professional experience and educational background.
         </p>
       </div>
@@ -147,19 +147,20 @@ const Timeline = () => {
                 {/* Background Dotted Line */}
                 <path
                   d={timelinePath}
-                  stroke="#777777"
+                  stroke="currentColor"
+                  strokeOpacity="0.35"
                   strokeWidth="1.5"
                   strokeDasharray="2 8"
                   strokeLinecap="round"
                   vectorEffect="non-scaling-stroke"
                 />
 
-                {/* Continuous Animated Solid Line */}
+                {/* Animated Solid Line */}
                 <path
                   key={timeline.map((item) => item._id).join("-")}
                   d={timelinePath}
                   pathLength="1"
-                  stroke="white"
+                  stroke="currentColor"
                   strokeWidth="1.8"
                   strokeLinecap="round"
                   vectorEffect="non-scaling-stroke"
@@ -189,12 +190,12 @@ const Timeline = () => {
                     {/* Circle Node */}
                     <div
                       className={`absolute left-1/2 -translate-x-1/2 z-10
-                        w-12 h-12 rounded-full border border-neutral-500
-                        bg-[#191919] flex items-center justify-center
+                        w-12 h-12 rounded-full border-2 border-black dark:border-white
+                        bg-background flex items-center justify-center
                         ${isTop ? "top-5.25" : "top-27.75"}
                       `}
                     >
-                      <span className="w-3 h-3 rounded-full bg-white" />
+                      <span className="w-3 h-3 rounded-full bg-foreground" />
                     </div>
 
                     {/* Timeline Content */}
@@ -206,25 +207,25 @@ const Timeline = () => {
                     >
                       {/* Current Role */}
                       {current && (
-                        <span className="inline-block bg-white text-black text-xs font-medium px-3 py-2 rounded-md mb-4">
+                        <span className="inline-block bg-foreground text-background text-xs font-medium px-3 py-2 rounded-md mb-4">
                           Current Role
                         </span>
                       )}
 
                       {/* Date */}
-                      <p className="text-sm text-neutral-400 mb-6">
+                      <p className="text-sm text-muted-foreground mb-6">
                         {element.timeline?.from || ""}
                         {" – "}
                         {element.timeline?.to || "Present"}
                       </p>
 
                       {/* Title */}
-                      <h2 className="text-xl xl:text-2xl font-bold leading-tight mb-5 wrap-break-word">
+                      <h2 className="text-xl xl:text-2xl font-bold leading-tight mb-5 text-foreground wrap-break-word">
                         {element.title}
                       </h2>
 
                       {/* Description */}
-                      <p className="text-sm text-neutral-400 leading-7 whitespace-pre-line wrap-break-word">
+                      <p className="text-sm text-muted-foreground leading-7 whitespace-pre-line wrap-break-word">
                         {element.description}
                       </p>
                     </div>
@@ -238,7 +239,7 @@ const Timeline = () => {
 
       {/* Mobile and Tablet Timeline */}
       <div className="lg:hidden max-w-2xl mx-auto px-6">
-        <div className="relative border-l border-dotted border-neutral-500 ml-3 pl-8 space-y-12">
+        <div className="relative border-l border-dotted border-border ml-3 pl-8 space-y-12">
 
           {timeline.map((element) => {
             const current = isCurrentRole(element);
@@ -247,27 +248,31 @@ const Timeline = () => {
               <div key={element._id} className="relative">
 
                 {/* Circle */}
-                <div className="absolute -left-10.5 top-1 w-5 h-5 rounded-full border border-neutral-400 bg-[#191919] flex items-center justify-center">
-                  <span className="w-2 h-2 bg-white rounded-full" />
+                <div className="absolute -left-10.5 top-1 w-5 h-5 rounded-full border-2 border-black dark:border-white bg-background flex items-center justify-center">
+                  <span className="w-2 h-2 bg-foreground rounded-full" />
                 </div>
 
+                {/* Current Role */}
                 {current && (
-                  <span className="inline-block bg-white text-black text-xs px-3 py-2 rounded-md mb-4">
+                  <span className="inline-block bg-foreground text-background text-xs px-3 py-2 rounded-md mb-4">
                     Current Role
                   </span>
                 )}
 
-                <p className="text-sm text-neutral-400 mb-3">
+                {/* Date */}
+                <p className="text-sm text-muted-foreground mb-3">
                   {element.timeline?.from || ""}
                   {" – "}
                   {element.timeline?.to || "Present"}
                 </p>
 
-                <h2 className="text-xl sm:text-2xl font-bold mb-4">
+                {/* Title */}
+                <h2 className="text-xl sm:text-2xl font-bold mb-4 text-foreground">
                   {element.title}
                 </h2>
 
-                <p className="text-sm sm:text-base text-neutral-400 leading-7 whitespace-pre-line">
+                {/* Description */}
+                <p className="text-sm sm:text-base text-muted-foreground leading-7 whitespace-pre-line">
                   {element.description}
                 </p>
 
@@ -280,7 +285,7 @@ const Timeline = () => {
 
       {/* Empty State */}
       {timeline.length === 0 && (
-        <p className="text-center text-neutral-400 py-10">
+        <p className="text-center text-muted-foreground py-10">
           No timeline information available.
         </p>
       )}
