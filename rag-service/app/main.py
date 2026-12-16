@@ -9,13 +9,19 @@ app = FastAPI(
     version="1.0.0"
 )
 
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "https://yash-verma-stack-portfolio.netlify.app"],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://yash-verma-stack-portfolio.netlify.app",
+        "https://personal-portfolio-website-drab-alpha.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 
 app.include_router(chat_router)
